@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<h2>Spending by Category</h2>
+<canvas id="catChart" width="400" height="200"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('catChart').getContext('2d');
+const data = {
+  labels: {{ categories | tojson }},
+  datasets: [{
+    data: {{ values | tojson }},
+    backgroundColor: ['#007bff','#dc3545','#ffc107','#28a745','#6f42c1','#20c997']
+  }]
+};
+new Chart(ctx, {type: 'pie', data: data});
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+data/*.db
+
+exports/
+
+charts/
+
+logs/
+
+.vscode/
+
+.idea/
+
+.env

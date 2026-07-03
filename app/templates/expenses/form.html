@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ action }} Expense{% endblock %}
+
+{% block content %}
+<h2>{{ action }} Expense</h2>
+<form method="post" action="{% if action == 'Create' %}/expenses{% else %}/expenses/{{ expense.id }}{% endif %}">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" value="{{ expense.title if expense else '' }}" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Amount</label>
+    <input name="amount" type="number" step="0.01" class="form-control" value="{{ expense.amount if expense else '' }}" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+    <input name="category" class="form-control" value="{{ expense.category if expense else '' }}" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Date</label>
+    <input name="date" type="date" class="form-control" value="{{ expense.date if expense else '' }}" required />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control">{{ expense.description if expense else '' }}</textarea>
+  </div>
+  <div class="d-grid gap-2">
+    <button class="btn btn-primary">{{ action }}</button>
+  </div>
+</form>
+{% endblock %}
